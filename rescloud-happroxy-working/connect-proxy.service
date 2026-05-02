@@ -1,0 +1,17 @@
+[Unit]
+Description=CONNECT Proxy Injector
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /etc/haproxy/connect_proxy.py
+Restart=on-failure
+RestartSec=5
+User=root
+StandardOutput=journal
+StandardError=journal
+KillMode=process
+
+[Install]
+WantedBy=multi-user.targe
+
+#/etc/systemd/system/connect-proxy.service
